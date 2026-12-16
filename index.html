@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Invest Copilot — Paytm Build for India</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo-badge">FI</div>
+      <div>
+        <h1>First Invest Copilot</h1>
+        <p class="subtitle">Paytm Build for India — AI Hackathon</p>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="english">English</button>
+        <button class="lang-btn" data-lang="hindi">हिंदी</button>
+      </div>
+      <button class="btn secondary small" id="btnResetDemo">Reset Demo</button>
+      <div class="sebi-badge" title="SEBI-Compliant Educational Guidance">
+        <span class="dot"></span> SEBI-Compliant Demo
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-label">LIVE MARKET</div>
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="card step-card">
+        <h2 class="section-title" data-i18n="journeyTitle">4-Step User Journey</h2>
+        <div class="stepper" id="stepper">
+          <div class="step active" data-step="1">
+            <span class="step-num">01</span>
+            <div>
+              <h4 data-i18n="step1Title">Connect Paytm & UPI</h4>
+              <p data-i18n="step1Desc">Consent-first wallet/UPI link</p>
+            </div>
+          </div>
+          <div class="step" data-step="2">
+            <span class="step-num">02</span>
+            <div>
+              <h4 data-i18n="step2Title">AI Cash-Flow & Risk</h4>
+              <p data-i18n="step2Desc">Surplus and comfort assessment</p>
+            </div>
+          </div>
+          <div class="step" data-step="3">
+            <span class="step-num">03</span>
+            <div>
+              <h4 data-i18n="step3Title">AI Explains Clearly</h4>
+              <p data-i18n="step3Desc">Rupee starting amount nudge</p>
+            </div>
+          </div>
+          <div class="step" data-step="4">
+            <span class="step-num">04</span>
+            <div>
+              <h4 data-i18n="step4Title">Invest & 30-Day Review</h4>
+              <p data-i18n="step4Desc">First micro-SIP plus check-in</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card engine-card">
+        <h2 class="section-title" data-i18n="engineTitle">AI Decision Engine (Live)</h2>
+
+        <div class="engine-module">
+          <span data-i18n="engineSurplusLabel">Surplus Estimator</span>
+          <strong id="engineSurplus">₹1,200/mo</strong>
+        </div>
+        <div class="engine-module">
+          <span data-i18n="engineRiskLabel">Risk Comfort Scorer</span>
+          <strong id="engineRisk">Conservative</strong>
+        </div>
+        <div class="engine-module">
+          <span data-i18n="engineProductLabel">Entry Product Recommender</span>
+          <strong id="engineProduct">Low-Volatility Hybrid SIP</strong>
+        </div>
+        <div class="engine-module">
+          <span data-i18n="engineNudgeLabel">Nudge Engine</span>
+          <strong id="engineNudge">Ready</strong>
+        </div>
+
+        <p class="engine-note" data-i18n="engineNote">
+          Without AI, this becomes a generic mutual-fund onboarding page.
+        </p>
+      </div>
+
+      <div class="card voice-card">
+        <h2 class="section-title">Voice Assistant</h2>
+        <button class="btn secondary small full-btn" id="btnSpeakNudgeSide">🔊 Listen to AI Nudge</button>
+        <button class="btn secondary small full-btn" id="btnVoiceAskSide">🎤 Ask by Voice</button>
+        <p class="voice-note" id="voiceStatus">Voice ready</p>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <section class="workspace">
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="journey">AI Journey</button>
+        <button class="tab-btn" data-tab="funds">Fund Library</button>
+        <button class="tab-btn" data-tab="market">Live Market</button>
+        <button class="tab-btn" data-tab="portfolio">My Portfolio</button>
+      </div>
+
+      <!-- TAB: JOURNEY -->
+      <div id="tab-journey" class="tab-view active">
+
+        <!-- STEP 1 -->
+        <div class="card view-step active" id="view-1">
+          <div class="card-header">
+            <span class="badge">STEP 01</span>
+            <h2 data-i18n="view1Heading">Connect Paytm & UPI (Consent-First)</h2>
+            <p data-i18n="view1Sub">
+              No forms, no paperwork. AI reads cash-flow patterns to find safe investable surplus.
+            </p>
+          </div>
+
+          <div class="consent-box">
+            <label class="checkbox-row">
+              <input type="checkbox" id="consentWallet" checked />
+              <span data-i18n="consentWalletTxt">
+                Link Paytm Wallet & UPI transaction history (Read-only)
+              </span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="consentSafety" checked />
+              <span data-i18n="consentSafetyTxt">
+                Keep 3-month emergency buffer untouched in FD/Savings
+              </span>
+            </label>
+          </div>
+
+          <h3 class="sub-heading" data-i18n="mockTxHeading">
+            Simulated UPI Cash-Flow Preview (Last 30 Days)
+          </h3>
+
+          <div class="tx-list" id="txList">
+            <div class="tx-item credit">
+              <span data-i18n="txSalary">Salary / Incoming UPI</span>
+              <strong>+₹24,500</strong>
+            </div>
+            <div class="tx-item debit">
+              <span data-i18n="txRent">Rent & Utilities</span>
+              <strong>-₹9,200</strong>
+            </div>
+            <div class="tx-item debit">
+              <span data-i18n="txGroceries">Groceries & Kirana UPI</span>
+              <strong>-₹6,800</strong>
+            </div>
+            <div class="tx-item debit">
+              <span data-i18n="txBills">Recharge & Bills</span>
+              <strong>-₹2,300</strong>
+            </div>
+            <div class="tx-item debit">
+              <span data-i18n="txLifestyle">Lifestyle / Misc</span>
+              <strong>-₹3,800</strong>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h4 data-i18n="cashflowChartTitle">Cash-Flow Overview</h4>
+              <div class="chart-box">
+                <canvas id="cashflowChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h4 data-i18n="categoryChartTitle">Expense Categories</h4>
+              <div class="chart-box">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary" id="btnGoStep2" data-i18n="btnAnalyze">
+              Analyze with AI Copilot →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="card view-step" id="view-2">
+          <div class="card-header">
+            <span class="badge">STEP 02</span>
+            <h2 data-i18n="view2Heading">AI Assesses Cash Flow & Risk Comfort</h2>
+            <p data-i18n="view2Sub">
+              Adjust your real behaviour or run the automated UPI assessment.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="control-group">
+              <label data-i18n="lblIncome">Monthly Incoming (₹)</label>
+              <input type="range" id="incomeSlider" min="10000" max="50000" step="500" value="24500" />
+              <span class="slider-val" id="incomeVal">₹24,500</span>
+            </div>
+            <div class="control-group">
+              <label data-i18n="lblExpense">Monthly Spend (₹)</label>
+              <input type="range" id="expenseSlider" min="8000" max="40000" step="500" value="22100" />
+              <span class="slider-val" id="expenseVal">₹22,100</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" data-i18n="riskQuizHeading">
+            Risk Comfort Scorer (Behavioural Signals)
+          </h3>
+
+          <div class="quiz-grid">
+            <div class="quiz-card">
+              <p data-i18n="q1">1. If the market drops 10%, what will you do?</p>
+              <select id="riskQ1">
+                <option value="1">Withdraw immediately — I fear losses</option>
+                <option value="2" selected>Wait and stay calm</option>
+                <option value="3">Invest more — long-term belief</option>
+              </select>
+            </div>
+            <div class="quiz-card">
+              <p data-i18n="q2">2. What is your investment horizon?</p>
+              <select id="riskQ2">
+                <option value="1">Less than 6 months</option>
+                <option value="2" selected>1–3 years</option>
+                <option value="3">3+ years</option>
+              </select>
+            </div>
+            <div class="quiz-card">
+              <p data-i18n="q3">3. Where are your savings currently?</p>
+              <select id="riskQ3">
+                <option value="1" selected>FD / Gold / Savings only</option>
+                <option value="2">Some PPF / Post Office</option>
+                <option value="3">I have tried mutual funds before</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h4 data-i18n="riskRadarTitle">Risk Profile Radar</h4>
+              <div class="chart-box">
+                <canvas id="riskRadarChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h4 data-i18n="allocationTitle">Suggested Allocation</h4>
+              <div class="chart-box">
+                <canvas id="allocationChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn secondary" id="btnBackStep1">← Back</button>
+            <button class="btn primary" id="btnRunAI" data-i18n="btnRunAI">
+              Run AI Surplus & Risk Engine ⚡
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="card view-step" id="view-3">
+          <div class="card-header">
+            <span class="badge">STEP 03</span>
+            <h2 data-i18n="view3Heading">AI Copilot Explains in Your Language</h2>
+            <p data-i18n="view3Sub">
+              Zero jargon. Clear rupee amount, safety buffer, and first step.
+            </p>
+          </div>
+
+          <div class="copilot-bubble" id="copilotNudge">
+            <div class="avatar">AI</div>
+            <div class="bubble-content">
+              <p id="nudgeText">
+                "You can safely invest ₹1,200 every month. Start with just ₹100?"
+              </p>
+              <span class="compliance-tag" data-i18n="noGuaranteeTag">
+                No guaranteed returns • Educational guidance only
+              </span>
+            </div>
+          </div>
+
+          <div class="voice-row">
+            <button class="btn secondary small" id="btnSpeakNudge">🔊 Listen</button>
+            <button class="btn secondary small" id="btnVoiceAsk">🎤 Ask by Voice</button>
+          </div>
+
+          <div class="chat-chips">
+            <button class="chip" data-chip="risk" data-i18n="chip1">What is the risk?</button>
+            <button class="chip" data-chip="fd" data-i18n="chip2">How is it better than FD?</button>
+            <button class="chip" data-chip="100" data-i18n="chip3">Why start with just ₹100?</button>
+            <button class="chip" data-chip="inflation" data-i18n="chip4">What about inflation?</button>
+            <button class="chip" data-chip="withdraw" data-i18n="chip5">Can I withdraw anytime?</button>
+            <button class="chip" data-chip="tax" data-i18n="chip6">What about tax?</button>
+          </div>
+
+          <div class="ai-chat-response" id="aiChatResponse">
+            <em data-i18n="chatPlaceholder">
+              Click any question chip — AI will respond based on your profile instantly.
+            </em>
+          </div>
+
+          <div class="recommendation-box">
+            <h3 data-i18n="recommendedProduct">Recommended Entry Product</h3>
+            <p id="productDesc">
+              Low-Volatility Debt + Index Hybrid Micro-SIP (SEBI-regulated Paytm Money route)
+            </p>
+            <div class="disclaimer-strip">
+              ⚠️ <span data-i18n="sebiDisclaimer">
+                Disclaimer: Market-linked investments are subject to market risks. AI never promises profits or gives stock tips.
+              </span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn secondary" id="btnBackStep2">← Back</button>
+            <button class="btn primary" id="btnGoStep4" data-i18n="btnStartInvest">
+              Start ₹100 Micro-SIP →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="card view-step" id="view-4">
+          <div class="card-header">
+            <span class="badge">STEP 04</span>
+            <h2 data-i18n="view4Heading">First Micro-SIP & 30-Day Nudge Engine</h2>
+            <p data-i18n="view4Sub">
+              Small-ticket entry without anxiety. Review scheduled after 30 days.
+            </p>
+          </div>
+
+          <div class="sip-config">
+            <div class="ticket-selector">
+              <label data-i18n="lblTicket">Choose First Ticket Size:</label>
+              <div class="ticket-btns">
+                <button class="ticket-btn active" data-amt="100">₹100</button>
+                <button class="ticket-btn" data-amt="250">₹250</button>
+                <button class="ticket-btn" data-amt="500">₹500</button>
+              </div>
+            </div>
+
+            <div class="control-group full-width">
+              <label data-i18n="lblMonthlySIP">Monthly SIP Amount (₹)</label>
+              <input type="range" id="sipAmountSlider" min="100" max="5000" step="100" value="100" />
+              <span class="slider-val" id="sipAmountVal">₹100</span>
+            </div>
+
+            <div class="grid-2">
+              <div class="control-group">
+                <label data-i18n="lblExpectedReturn">Expected Annual Return (%)</label>
+                <input type="range" id="expectedReturnSlider" min="6" max="15" step="1" value="9" />
+                <span class="slider-val" id="returnVal">9%</span>
+              </div>
+              <div class="control-group">
+                <label data-i18n="lblYears">Investment Duration (Years)</label>
+                <input type="range" id="yearsSlider" min="1" max="10" step="1" value="1" />
+                <span class="slider-val" id="yearsVal">1 year</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="projection-box">
+            <div>
+              <span data-i18n="projectionLabel">Projected Corpus</span>
+              <strong id="projectionVal">₹1,256</strong>
+            </div>
+            <div>
+              <span data-i18n="investedLabel">Total Invested</span>
+              <strong id="investedVal">₹1,200</strong>
+            </div>
+            <span class="small-note" data-i18n="hypoNote">
+              *Hypothetical illustration, not a guarantee
+            </span>
+          </div>
+
+          <div class="chart-card full-width">
+            <h4 data-i18n="sipChartTitle">SIP Growth Projection</h4>
+            <div class="chart-box tall">
+              <canvas id="sipChart"></canvas>
+            </div>
+          </div>
+
+          <div class="goal-planner">
+            <h3 data-i18n="goalPlannerTitle">Goal Planner — Required Monthly SIP</h3>
+            <div class="goal-grid">
+              <div class="input-row">
+                <label data-i18n="goalTargetLabel">Target Amount (₹)</label>
+                <input type="number" id="goalAmount" value="100000" min="1000" step="1000" />
+              </div>
+              <div class="input-row">
+                <label data-i18n="goalYearsLabel">Years</label>
+                <input type="number" id="goalYears" value="3" min="1" max="30" />
+              </div>
+              <div class="input-row">
+                <label data-i18n="goalReturnLabel">Expected Return (%)</label>
+                <input type="number" id="goalReturn" value="9" min="1" max="20" />
+              </div>
+              <button class="btn secondary" id="btnCalcGoal" data-i18n="btnCalcGoal">
+                Calculate Required SIP
+              </button>
+            </div>
+            <p class="goal-result" id="goalResult"></p>
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary glow" id="btnConfirmSIP" data-i18n="btnConfirmSIP">
+              Confirm First Micro-SIP (UPI Autopay)
+            </button>
+          </div>
+
+          <div class="success-panel hidden" id="successPanel">
+            <div class="success-icon">✓</div>
+            <h3 data-i18n="sipSuccessTitle">Your First Micro-SIP is Active!</h3>
+            <p id="sipReceiptText">
+              ₹100 monthly SIP started in Conservative Hybrid Micro-SIP.
+            </p>
+
+            <div class="review-simulator">
+              <h4 data-i18n="simulateDay30">Simulate 30-Day AI Check-In Nudge</h4>
+              <button class="btn secondary" id="btnDay30" data-i18n="btnDay30">
+                Trigger Day-30 Nudge 🔔
+              </button>
+              <div class="nudge-result hidden" id="day30Result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: FUND LIBRARY -->
+      <div id="tab-funds" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">MUTUAL FUND LIBRARY</span>
+            <h2>Curated High-Quality Funds</h2>
+            <p>Filter by category and risk. View live NAV chart and invest with a micro-SIP.</p>
+          </div>
+
+          <div class="filter-bar">
+            <select id="filterCategory">
+              <option value="all">All Categories</option>
+              <option value="Index">Index</option>
+              <option value="Large Cap">Large Cap</option>
+              <option value="Mid Cap">Mid Cap</option>
+              <option value="Small Cap">Small Cap</option>
+              <option value="Flexi Cap">Flexi Cap</option>
+              <option value="ELSS">ELSS</option>
+              <option value="Debt">Debt</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Gold">Gold</option>
+            </select>
+            <select id="filterRisk">
+              <option value="all">All Risk Levels</option>
+              <option value="Low">Low</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High</option>
+            </select>
+            <select id="sortFunds">
+              <option value="ret3">Sort: 3Y Return</option>
+              <option value="ret1">Sort: 1Y Return</option>
+              <option value="ret5">Sort: 5Y Return</option>
+              <option value="rating">Sort: Rating</option>
+              <option value="minSIP">Sort: Min SIP</option>
+            </select>
+          </div>
+
+          <div class="fund-grid" id="fundGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB: LIVE MARKET -->
+      <div id="tab-market" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">LIVE MARKET</span>
+            <h2>NIFTY 50 — Live Simulated Chart</h2>
+            <p>Real-time candlestick-style movement simulated for demo. Not real market data.</p>
+          </div>
+
+          <div class="market-stats">
+            <div class="stat-box">
+              <span>Index</span>
+              <strong id="marketIndexVal">18,000.00</strong>
+            </div>
+            <div class="stat-box">
+              <span>Change</span>
+              <strong id="marketChangeVal">+0.00%</strong>
+            </div>
+            <div class="stat-box">
+              <span>High</span>
+              <strong id="marketHighVal">18,120.00</strong>
+            </div>
+            <div class="stat-box">
+              <span>Low</span>
+              <strong id="marketLowVal">17,880.00</strong>
+            </div>
+            <button class="btn secondary small" id="btnSpeakMarket">🔊 Read Market Update</button>
+          </div>
+
+          <div class="chart-card full-width">
+            <div class="live-badge"><span class="live-dot"></span> LIVE</div>
+            <div class="chart-box tall">
+              <canvas id="liveChart"></canvas>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Watchlist — Live NAV</h3>
+          <div class="watchlist" id="watchlist"></div>
+        </div>
+      </div>
+
+      <!-- TAB: PORTFOLIO -->
+      <div id="tab-portfolio" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <span class="badge">MY PORTFOLIO</span>
+            <h2>Investments & Live P&L</h2>
+            <p>Demo portfolio stored in your browser.</p>
+          </div>
+
+          <div class="portfolio-summary">
+            <div class="stat-box">
+              <span>Total Invested</span>
+              <strong id="portInvested">₹0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Current Value</span>
+              <strong id="portCurrent">₹0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Live P&L</span>
+              <strong id="portPnl">₹0</strong>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h4>Portfolio Allocation</h4>
+              <div class="chart-box">
+                <canvas id="portfolioChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h4>Holdings</h4>
+              <div class="holdings-list" id="holdingsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="card compliance-card">
+        <h2 class="section-title" data-i18n="trustTitle">Built Safe & Compliant</h2>
+        <ul class="compliance-list">
+          <li>🛡️ <span data-i18n="comp1">No Guaranteed Returns — AI never promises profits</span></li>
+          <li>📈 <span data-i18n="comp2">No Stock Tips — only diversified goal-based guidance</span></li>
+          <li>📜 <span data-i18n="comp3">SEBI-Compliant — disclaimers on every recommendation</span></li>
+          <li>📖 <span data-i18n="comp4">Educational Framing — guidance, not advice</span></li>
+        </ul>
+      </div>
+
+      <div class="card pilot-card">
+        <h2 class="section-title" data-i18n="pilotTitle">Hackathon Pilot Proof (A/B)</h2>
+        <p class="pilot-sub" data-i18n="pilotSub">
+          Simulated 45-day experiment with 5k–10k users
+        </p>
+
+        <div class="chart-box small">
+          <canvas id="pilotChart"></canvas>
+        </div>
+
+        <p class="pilot-foot" data-i18n="pilotFoot">
+          30-Day Retention: 72% • Avg First Invest: ₹145
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FUND MODAL -->
+  <div class="modal-overlay hidden" id="fundModal">
+    <div class="modal-card">
+      <button class="modal-close" id="btnCloseFundModal">✕</button>
+      <h3 id="fundModalName"></h3>
+      <div class="fund-meta" id="fundModalMeta"></div>
+      <div class="chart-box tall">
+        <canvas id="fundModalChart"></canvas>
+      </div>
+      <p id="fundModalDesc" class="fund-desc"></p>
+      <div class="invest-row">
+        <div>
+          <label>Amount (₹)</label>
+          <input type="number" id="investAmount" min="100" step="100" value="100" />
+        </div>
+        <button class="btn primary" id="btnInvestFromModal">Invest Now</button>
+      </div>
+      <p class="small-note">Educational demo only. No real money is debited.</p>
+    </div>
+  </div>
+
+  <!-- PAYMENT OVERLAY -->
+  <div class="payment-overlay hidden" id="paymentOverlay">
+    <div class="payment-modal">
+      <div class="payment-spinner" id="paymentSpinner"></div>
+      <p class="payment-processing" id="paymentProcessing">Processing payment...</p>
+      <div class="payment-success hidden" id="paymentSuccess">
+        <div class="success-check">✓</div>
+        <h3>Payment Successful</h3>
+        <p id="paymentDetail"></p>
+        <button class="btn primary" id="btnClosePayment">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
